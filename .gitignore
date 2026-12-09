@@ -1,5 +1,17 @@
-site/
+# ───────────────────────────────────────────────
+# 公開リポジトリ。入れてはいけないものを先に書く
+# ───────────────────────────────────────────────
+
+# 試験問題（正解と解説つき）。絶対に公開しない
+第*回/cbt_questions.md
+**/cbt_questions.md
+
+# スライドのプレビューPDF。course_site/docs/slides/NN.pdf と同一なので重複
+第*回/slides_preview.pdf
+
+# OS / ビルド
+.DS_Store
 __pycache__/
 *.pyc
-.DS_Store
+site/
 .ipynb_checkpoints/
