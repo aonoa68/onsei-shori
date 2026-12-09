@@ -121,11 +121,11 @@ footer { font-size: 14px; color: #7f8c8d; }
 " lang="ja-JP" data-marpit-pagination="3" style="--paginate:true;--header:音声処理と認識｜第13回;--footer:小野原彩香 ／ 北星学園大学;--theme:default;--style:@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap')
 ;" data-marpit-pagination-total="22">
 <header>音声処理と認識｜第13回</header>
-<h2 id="%E9%85%8D%E6%85%AE%E4%BA%8B%E9%A0%85">配慮事項</h2>
+<h2 id="%E3%81%93%E3%81%AE%E5%9B%9E%E3%81%AE%E9%80%B2%E3%82%81%E6%96%B9">この回の進め方</h2>
 <blockquote>
 <p>この回は動画視聴とCBTが中心です。<br />
 字幕付き動画を利用するなど、やれる範囲で自分のペースで進めてください。<br />
-テストは持ち込み可（紙メモ）。<br />
+テストは Google Forms。締め切りまで何度でも受けられます（資料を見ながらで可）。<br />
 時間や方法について相談があればメールでご連絡ください。</p>
 </blockquote>
 <footer>小野原彩香 ／ 北星学園大学</footer>
@@ -337,7 +337,7 @@ footer { font-size: 14px; color: #7f8c8d; }
 <p>代表例：WaveGAN、MelGAN、HiFi-GAN</p>
 <p><strong>2. 拡散モデル（Diffusion Model）ベース</strong></p>
 <p>ノイズから徐々に音声波形を復元するプロセスを学習。<br />
-代表例：DiffWave、AudioLDM、VoiceBox（Meta）</p>
+代表例：DiffWave、AudioLDM、NaturalSpeech 2</p>
 <p><strong>3. Autoencoder / VAE ベース</strong></p>
 <p>Voice Conversion（声質変換）に特に使われる。</p>
 <footer>小野原彩香 ／ 北星学園大学</footer>
@@ -390,14 +390,14 @@ footer { font-size: 14px; color: #7f8c8d; }
 <td>親会社CEOに見せかけた音声で22万ユーロの振り込みを指示</td>
 </tr>
 <tr>
-<td>2023</td>
-<td>米大統領選予備選</td>
-<td>バイデン氏の声に似せた音声が有権者に電話</td>
+<td>2024</td>
+<td>米大統領選予備選（ニューハンプシャー州）</td>
+<td>バイデン氏の声に似せた音声で、投票に行かないよう促す自動電話</td>
 </tr>
 <tr>
 <td>2024</td>
-<td>香港企業</td>
-<td>会議中の幹部の声を偽造し、3,400万米ドルの送金詐欺</td>
+<td>香港の企業</td>
+<td>ビデオ会議に映った幹部らの映像と声が偽造で、約2億香港ドル（約2,500万米ドル）を送金</td>
 </tr>
 <tr>
 <td>継続中</td>
@@ -535,7 +535,7 @@ footer { font-size: 14px; color: #7f8c8d; }
 <p><strong>「Liar's Dividend（嘘つきの配当）」とは</strong></p>
 <blockquote>
 <p>「Deepfakeが存在するからこそ、本物の証拠を『フェイクだ』と否定できるようになる」</p>
-<p>— Nina Schick, <em>Deepfakes and the Infocalypse</em> (2020)</p>
+<p>— Chesney &amp; Citron (2019) が名づけた概念</p>
 </blockquote>
 <p><strong>一緒に考えましょう</strong></p>
 <ul>
@@ -599,7 +599,7 @@ footer { font-size: 14px; color: #7f8c8d; }
 </tr>
 <tr>
 <td>日本</td>
-<td>AI事業者ガイドライン（2024）：法的拘束力は弱い</td>
+<td>AI事業者ガイドライン（2024）：法的拘束力はない。2025年に AI 推進法が成立したが、罰則のない基本法的な内容</td>
 </tr>
 </tbody>
 </table>
@@ -741,12 +741,12 @@ footer { font-size: 14px; color: #7f8c8d; }
 <tr>
 <td>2024</td>
 <td>ASVspoof 5</td>
-<td>生成AI・拡散モデルへの対応</td>
+<td>多数の話者から集めた多様な音声、新しい生成手法、検出器をだますよう調整した攻撃</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>ASVspoof の優勝システムでもラボ環境での精度は高いが、実際の電話詐欺環境では精度が大幅に低下することが知られています。</p>
+<p>ASVspoof の上位システムでも、学習時に見ていない生成手法の音声や、電話・圧縮を経た音声では、精度が大きく下がることが報告されています。</p>
 </blockquote>
 <footer>小野原彩香 ／ 北星学園大学</footer>
 </section>
@@ -897,7 +897,7 @@ footer { font-size: 14px; color: #7f8c8d; }
 ;" data-marpit-pagination-total="22">
 <header>音声処理と認識｜第13回</header>
 <h2 id="eu-ai-act-%E3%81%A8%E9%9F%B3%E5%A3%B0ai">EU AI Act と音声AI</h2>
-<p><strong>リスクベースの規制アプローチ（2024年施行）</strong></p>
+<p><strong>リスクベースの規制アプローチ（2024年発効・段階的に適用）</strong></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>リスクレベル       内容                              規制
 ─────────────────────────────────────────────
 受け入れ不能リスク  社会的スコアリング等              禁止
@@ -909,7 +909,7 @@ footer { font-size: 14px; color: #7f8c8d; }
 <ul>
 <li><strong>Deepfakeの明示義務</strong>：AI生成の音声・動画は生成物であることを明示</li>
 <li><strong>感情認識AIの制限</strong>：職場・教育機関での感情認識AI使用を原則禁止</li>
-<li><strong>バイオメトリクス識別</strong>：公共空間でのリアルタイム音声識別を原則禁止</li>
+<li><strong>生体識別</strong>：法執行目的の、公共空間でのリアルタイム遠隔生体識別を原則禁止</li>
 </ul>
 <footer>小野原彩香 ／ 北星学園大学</footer>
 </section>
@@ -1107,7 +1107,7 @@ footer { font-size: 14px; color: #7f8c8d; }
 <h2 id="cbt%E3%83%86%E3%82%B9%E3%83%88%E3%83%BB%E6%AC%A1%E5%9B%9E%E4%BA%88%E5%91%8A">CBTテスト・次回予告</h2>
 <blockquote>
 <p><img class="emoji" draggable="false" alt="📌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4cc.svg" data-marp-twemoji=""/> <strong>CBTテスト（Google Forms）</strong></p>
-<p>5問・持ち込み可（紙メモ）・30分<br />
+<p>4択・何度でも挑戦可・最高点を採用（資料を見ながらで可）<br />
 締め切り：翌週末 23:59</p>
 </blockquote>
 <footer>小野原彩香 ／ 北星学園大学</footer>
