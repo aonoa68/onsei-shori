@@ -92,4 +92,11 @@ curl -fL https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF
 node render.cjs
 ```
 
+**この Mac での実行（2026-12-09 に設定済み）**：Dropbox 内にファイルを増やさないよう、Playwright とフォントは `~/.onsei-slide-pdfs` に入れてある。コード用の DejaVu Sans Mono は `~/Library/Fonts` に入れた（無いとコードが等幅にならない）。
+
+```bash
+cd course_site/tools/slide-pdfs
+NODE_PATH=~/.onsei-slide-pdfs/node_modules SLIDE_PDF_FONT_DIR=~/.onsei-slide-pdfs/fonts node render.cjs 03 10
+```
+
 フォントのSHA256はレンダラーで検証します。Linuxではコード用のDejaVu Sans Monoも用意してください。特定の回だけを作り直す場合は、`node render.cjs 03 04` のように回番号を指定できます。PDFを確認した後、原稿とPDFを保存し、MkDocsでビルドして公開ページへ反映します。このツールがGitHubへ書き込むことはありません。
