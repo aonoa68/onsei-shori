@@ -2353,20 +2353,20 @@
 <div class="arithmatex">\[\hat{Y} = \arg\max_Y \left[\log P_{\text{ASR}}(Y \mid X) + \lambda \log P_{\text{LM}}(Y)\right]\]</div>
 <h4 id="貪欲探索greedy-search">貪欲探索（Greedy Search）<a class="headerlink" href="#貪欲探索greedy-search" title="Permanent link">&para;</a></h4>
 <p>自己回帰型デコーダでは、既に選んだ出力を条件に、各ステップで最も確率の高いトークンを選ぶ。簡単だが、系列全体の最適解とは限らない。CTCの貪欲復号では、各フレームの最大確率ラベルを選んだ後、連続重複とblankを除く。</p>
-<div class="highlight"><pre><span></span><code>t=1: a(0.7), b(0.2), c(0.1) → "a"を選ぶ
-t=2: b(0.6), c(0.3), a(0.1) → "b"を選ぶ
+<div class="highlight"><pre><span></span><code>t=1: a(0.7), b(0.2), c(0.1) → &quot;a&quot;を選ぶ
+t=2: b(0.6), c(0.3), a(0.1) → &quot;b&quot;を選ぶ
 ...
-結果: "ab..." （各ステップで最大の候補を選択）
+結果: &quot;ab...&quot; （各ステップで最大の候補を選択）
 </code></pre></div>
 <h4 id="ビーム探索beam-search">ビーム探索（Beam Search）<a class="headerlink" href="#ビーム探索beam-search" title="Permanent link">&para;</a></h4>
 <p>上位<span class="arithmatex">\(B\)</span>個（ビーム幅）の候補を常に保持しながら探索。</p>
 <div class="highlight"><pre><span></span><code>ビーム幅 B=3 の例:
 
 t=1: 上位3候補を残す
-  "a"(0.7), "b"(0.2), "c"(0.1)
+  &quot;a&quot;(0.7), &quot;b&quot;(0.2), &quot;c&quot;(0.1)
 
 t=2: 各候補を展開 → 9候補 → 上位3を残す
-  "ab"(0.7×0.6=0.42), "ac"(0.7×0.3=0.21), "ba"(0.2×0.5=0.10), ...
+  &quot;ab&quot;(0.7×0.6=0.42), &quot;ac&quot;(0.7×0.3=0.21), &quot;ba&quot;(0.2×0.5=0.10), ...
 
 ...
 
@@ -2605,7 +2605,7 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
 - 音声から人名・地名・組織名などの表現と種類を抽出する
 - 主な評価指標: <span class="arithmatex">\(F_1\)</span>スコア（適合率と再現率の調和平均）</p>
 <p>以下は課題の概念を示す日本語の例であり、SLUEの収録例ではない。</p>
-<div class="highlight"><pre><span></span><code>入力音声: "田中太郎さんが東京大学で発表した"
+<div class="highlight"><pre><span></span><code>入力音声: &quot;田中太郎さんが東京大学で発表した&quot;
 出力:
   田中太郎 → PER（人名）
   東京大学 → ORG（組織名）
@@ -2751,28 +2751,28 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize_ja</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFC"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+    <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">&quot;NFC&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
 </code></pre></div>
 <h3 id="方法1jiwerライブラリ推奨">方法1：jiwerライブラリ（推奨）<a class="headerlink" href="#方法1jiwerライブラリ推奨" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="s2">"jiwer&gt;=4,&lt;5"</span>
+<div class="highlight"><pre><span></span><code><span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="s2">&quot;jiwer&gt;=4,&lt;5&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">jiwer</span><span class="w"> </span><span class="kn">import</span> <span class="n">wer</span><span class="p">,</span> <span class="n">cer</span>
 
 <span class="c1"># WERの計算（英語）</span>
-<span class="n">reference_en</span> <span class="o">=</span> <span class="s2">"the cat sat on the mat"</span>
-<span class="n">hypothesis_en</span> <span class="o">=</span> <span class="s2">"the cat sat on the mat at"</span>
+<span class="n">reference_en</span> <span class="o">=</span> <span class="s2">&quot;the cat sat on the mat&quot;</span>
+<span class="n">hypothesis_en</span> <span class="o">=</span> <span class="s2">&quot;the cat sat on the mat at&quot;</span>
 
 <span class="n">word_error_rate</span> <span class="o">=</span> <span class="n">wer</span><span class="p">(</span><span class="n">reference_en</span><span class="p">,</span> <span class="n">hypothesis_en</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WER: </span><span class="si">{</span><span class="n">word_error_rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="c1"># S=0, D=0, I=1 ("at"が挿入), N=6</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WER: </span><span class="si">{</span><span class="n">word_error_rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1"># S=0, D=0, I=1 (&quot;at&quot;が挿入), N=6</span>
 <span class="c1"># WER = 1/6 = 16.7%</span>
 
 <span class="c1"># CERの計算（日本語）</span>
-<span class="n">reference_ja</span> <span class="o">=</span> <span class="s2">"今日は天気がいい"</span>
-<span class="n">hypothesis_ja</span> <span class="o">=</span> <span class="s2">"今日はてんきがいい"</span>
+<span class="n">reference_ja</span> <span class="o">=</span> <span class="s2">&quot;今日は天気がいい&quot;</span>
+<span class="n">hypothesis_ja</span> <span class="o">=</span> <span class="s2">&quot;今日はてんきがいい&quot;</span>
 
 <span class="n">char_error_rate</span> <span class="o">=</span> <span class="n">cer</span><span class="p">(</span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">reference_ja</span><span class="p">),</span> <span class="n">normalize_ja</span><span class="p">(</span><span class="n">hypothesis_ja</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CER: </span><span class="si">{</span><span class="n">char_error_rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CER: </span><span class="si">{</span><span class="n">char_error_rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="c1"># 期待値: 37.5%</span>
 </code></pre></div>
 <p>JiWER 4では、正解も認識結果も空なら0、正解だけが空なら挿入数を返すという規約を設けている。これは分母0の式をそのまま計算した値ではない。参考：<a href="https://jitsi.github.io/jiwer/">JiWER公式資料</a>。</p>
@@ -2781,7 +2781,7 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">edit_distance</span><span class="p">(</span><span class="n">reference</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">hypothesis</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    動的計画法で編集距離を計算し、S/D/Iの内訳も返す。</span>
 
 <span class="sd">    Args:</span>
@@ -2790,7 +2790,7 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
 
 <span class="sd">    Returns:</span>
 <span class="sd">        (S, D, I, total_distance): 置換数、削除数、挿入数、総編集距離</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">hypothesis</span><span class="p">)</span>
 
@@ -2836,52 +2836,52 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
     <span class="k">return</span> <span class="n">S</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="n">m</span><span class="p">][</span><span class="n">n</span><span class="p">])</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_wer</span><span class="p">(</span><span class="n">reference_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">hypothesis_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""単語レベルのWERを計算する"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;単語レベルのWERを計算する&quot;&quot;&quot;</span>
     <span class="n">ref_words</span> <span class="o">=</span> <span class="n">reference_text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
     <span class="n">hyp_words</span> <span class="o">=</span> <span class="n">hypothesis_text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
     <span class="n">S</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">edit_distance</span><span class="p">(</span><span class="n">ref_words</span><span class="p">,</span> <span class="n">hyp_words</span><span class="p">)</span>
     <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref_words</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">N</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"正解の長さが0のため、通常のWER/CERは定義できません"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;正解の長さが0のため、通常のWER/CERは定義できません&quot;</span><span class="p">)</span>
     <span class="n">wer_score</span> <span class="o">=</span> <span class="p">(</span><span class="n">S</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="n">I</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  正解単語数 N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">, S=</span><span class="si">{</span><span class="n">S</span><span class="si">}</span><span class="s2">, D=</span><span class="si">{</span><span class="n">D</span><span class="si">}</span><span class="s2">, I=</span><span class="si">{</span><span class="n">I</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  正解単語数 N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">, S=</span><span class="si">{</span><span class="n">S</span><span class="si">}</span><span class="s2">, D=</span><span class="si">{</span><span class="n">D</span><span class="si">}</span><span class="s2">, I=</span><span class="si">{</span><span class="n">I</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">wer_score</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">compute_cer</span><span class="p">(</span><span class="n">reference_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">hypothesis_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""文字レベルのCERを計算する（日本語対応）"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;文字レベルのCERを計算する（日本語対応）&quot;&quot;&quot;</span>
     <span class="n">ref_chars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">reference_text</span><span class="p">))</span>
     <span class="n">hyp_chars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">hypothesis_text</span><span class="p">))</span>
     <span class="n">S</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">edit_distance</span><span class="p">(</span><span class="n">ref_chars</span><span class="p">,</span> <span class="n">hyp_chars</span><span class="p">)</span>
     <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref_chars</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">N</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"正解の長さが0のため、通常のWER/CERは定義できません"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;正解の長さが0のため、通常のWER/CERは定義できません&quot;</span><span class="p">)</span>
     <span class="n">cer_score</span> <span class="o">=</span> <span class="p">(</span><span class="n">S</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="n">I</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  正解文字数 N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">, S=</span><span class="si">{</span><span class="n">S</span><span class="si">}</span><span class="s2">, D=</span><span class="si">{</span><span class="n">D</span><span class="si">}</span><span class="s2">, I=</span><span class="si">{</span><span class="n">I</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  正解文字数 N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">, S=</span><span class="si">{</span><span class="n">S</span><span class="si">}</span><span class="s2">, D=</span><span class="si">{</span><span class="n">D</span><span class="si">}</span><span class="s2">, I=</span><span class="si">{</span><span class="n">I</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">cer_score</span>
 
 <span class="c1"># ────────── 実行例 ──────────</span>
 
 <span class="c1"># 例1: 英語WER</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 例1: 英語WER ==="</span><span class="p">)</span>
-<span class="n">ref</span> <span class="o">=</span> <span class="s2">"the quick brown fox jumps over the lazy dog"</span>
-<span class="n">hyp</span> <span class="o">=</span> <span class="s2">"the quick brown fox jump over a lazy dog"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== 例1: 英語WER ===&quot;</span><span class="p">)</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="s2">&quot;the quick brown fox jumps over the lazy dog&quot;</span>
+<span class="n">hyp</span> <span class="o">=</span> <span class="s2">&quot;the quick brown fox jump over a lazy dog&quot;</span>
 <span class="n">w</span> <span class="o">=</span> <span class="n">compute_wer</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="n">hyp</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WER = </span><span class="si">{</span><span class="n">w</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WER = </span><span class="si">{</span><span class="n">w</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
 
 <span class="c1"># 例2: 日本語CER</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 例2: 日本語CER（スライド7の例題）==="</span><span class="p">)</span>
-<span class="n">ref_ja</span> <span class="o">=</span> <span class="s2">"今日は天気がいい"</span>
-<span class="n">hyp_ja</span> <span class="o">=</span> <span class="s2">"今日はてんきがいい"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== 例2: 日本語CER（スライド7の例題）===&quot;</span><span class="p">)</span>
+<span class="n">ref_ja</span> <span class="o">=</span> <span class="s2">&quot;今日は天気がいい&quot;</span>
+<span class="n">hyp_ja</span> <span class="o">=</span> <span class="s2">&quot;今日はてんきがいい&quot;</span>
 <span class="n">c</span> <span class="o">=</span> <span class="n">compute_cer</span><span class="p">(</span><span class="n">ref_ja</span><span class="p">,</span> <span class="n">hyp_ja</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CER = </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CER = </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="c1"># 期待値: S=2, D=0, I=1, N=8 → 3/8 = 37.5%</span>
 
 <span class="c1"># 例3: WER &gt; 100% のケース</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 例3: WER が 100% を超えるケース ==="</span><span class="p">)</span>
-<span class="n">ref2</span> <span class="o">=</span> <span class="s2">"今日 晴れ"</span>                <span class="c1"># 2単語</span>
-<span class="n">hyp2</span> <span class="o">=</span> <span class="s2">"今日 は 晴れ です ね"</span>     <span class="c1"># 5単語（3挿入）</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== 例3: WER が 100% を超えるケース ===&quot;</span><span class="p">)</span>
+<span class="n">ref2</span> <span class="o">=</span> <span class="s2">&quot;今日 晴れ&quot;</span>                <span class="c1"># 2単語</span>
+<span class="n">hyp2</span> <span class="o">=</span> <span class="s2">&quot;今日 は 晴れ です ね&quot;</span>     <span class="c1"># 5単語（3挿入）</span>
 <span class="n">w2</span> <span class="o">=</span> <span class="n">compute_wer</span><span class="p">(</span><span class="n">ref2</span><span class="p">,</span> <span class="n">hyp2</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WER = </span><span class="si">{</span><span class="n">w2</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>    <span class="c1"># (0+0+3)/2 = 150%</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WER = </span><span class="si">{</span><span class="n">w2</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>    <span class="c1"># (0+0+3)/2 = 150%</span>
 </code></pre></div>
 <h3 id="方法3whisperの認識結果を直接評価">方法3：Whisperの認識結果を直接評価<a class="headerlink" href="#方法3whisperの認識結果を直接評価" title="Permanent link">&para;</a></h3>
 <p>第8回で用意したWhisper・FFmpeg環境を使い、<code>weather_news.wav</code>と、その音声に対応する正解文を用意する。下の正解文は例なので、実際の録音内容に合わせて変更する。</p>
@@ -2889,25 +2889,25 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
 <span class="kn">from</span><span class="w"> </span><span class="nn">jiwer</span><span class="w"> </span><span class="kn">import</span> <span class="n">cer</span> <span class="k">as</span> <span class="n">compute_cer_jiwer</span>
 
 <span class="c1"># Whisperで音声を認識</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">whisper</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"small"</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">whisper</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">&quot;small&quot;</span><span class="p">)</span>
 
 <span class="c1"># 正解文（自分で用意）</span>
-<span class="n">reference</span> <span class="o">=</span> <span class="s2">"今日の東京の天気は晴れのち曇りでしょう"</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="s2">&quot;今日の東京の天気は晴れのち曇りでしょう&quot;</span>
 
 <span class="c1"># 音声を認識</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="s2">"weather_news.wav"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">)</span>
-<span class="n">hypothesis</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="s2">&quot;weather_news.wav&quot;</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">)</span>
+<span class="n">hypothesis</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"正解文: </span><span class="si">{</span><span class="n">reference</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"認識結果: </span><span class="si">{</span><span class="n">hypothesis</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CER: </span><span class="si">{</span><span class="n">compute_cer_jiwer</span><span class="p">(</span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">reference</span><span class="p">),</span><span class="w"> </span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">hypothesis</span><span class="p">))</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;正解文: </span><span class="si">{</span><span class="n">reference</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;認識結果: </span><span class="si">{</span><span class="n">hypothesis</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CER: </span><span class="si">{</span><span class="n">compute_cer_jiwer</span><span class="p">(</span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">reference</span><span class="p">),</span><span class="w"> </span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">hypothesis</span><span class="p">))</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="複数ファイルの一括評価">複数ファイルの一括評価<a class="headerlink" href="#複数ファイルの一括評価" title="Permanent link">&para;</a></h3>
 <p>上で定義した<code>normalize_ja</code>と<code>edit_distance</code>を使う。全体CERは<strong>誤り数の合計÷正解文字数の合計</strong>で計算し、ファイルごとのCERの単純平均とは区別する。空の正解文に対する誤出力も挿入として合計に含めるが、そのファイル単体のCERは<code>None</code>（未定義）とする。</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_asr_system</span><span class="p">(</span><span class="n">audio_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">reference_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    音声ファイルのディレクトリに対してASRシステムを評価する。</span>
 
 <span class="sd">    Args:</span>
@@ -2917,26 +2917,26 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
 
 <span class="sd">    Returns:</span>
 <span class="sd">        評価結果の辞書</span>
-<span class="sd">    """</span>
+<span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">total_s</span> <span class="o">=</span> <span class="n">total_d</span> <span class="o">=</span> <span class="n">total_i</span> <span class="o">=</span> <span class="n">total_n</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">for</span> <span class="n">audio_file</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">audio_dir</span><span class="p">)):</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">audio_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".wav"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">audio_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.wav&quot;</span><span class="p">):</span>
             <span class="k">continue</span>
 
         <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">audio_file</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">ref_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">reference_dir</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="s2">".txt"</span><span class="p">)</span>
+        <span class="n">ref_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">reference_dir</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="s2">&quot;.txt&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">ref_file</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"正解テキストがありません: </span><span class="si">{</span><span class="n">ref_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;正解テキストがありません: </span><span class="si">{</span><span class="n">ref_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">ref_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">ref_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">reference</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
         <span class="n">audio_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">audio_dir</span><span class="p">,</span> <span class="n">audio_file</span><span class="p">)</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="n">audio_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">)</span>
-        <span class="n">hypothesis</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span><span class="n">audio_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">)</span>
+        <span class="n">hypothesis</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
         <span class="c1"># 文字レベルの編集距離</span>
         <span class="n">ref_chars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">normalize_ja</span><span class="p">(</span><span class="n">reference</span><span class="p">))</span>
@@ -2950,29 +2950,29 @@ d[i-1][j-1] + \mathbf{1}[r_i \neq h_j] &amp; \text{（一致 or 置換）}
         <span class="n">total_n</span> <span class="o">+=</span> <span class="n">N</span>
 
         <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-            <span class="s2">"file"</span><span class="p">:</span> <span class="n">audio_file</span><span class="p">,</span>
-            <span class="s2">"reference"</span><span class="p">:</span> <span class="n">reference</span><span class="p">,</span>
-            <span class="s2">"hypothesis"</span><span class="p">:</span> <span class="n">hypothesis</span><span class="p">,</span>
-            <span class="s2">"cer"</span><span class="p">:</span> <span class="p">(</span><span class="n">S</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="n">I</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span> <span class="k">if</span> <span class="n">N</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="s2">"insertions"</span><span class="p">:</span> <span class="n">I</span>  <span class="c1"># 空の正解文でも誤出力の挿入数は記録する</span>
+            <span class="s2">&quot;file&quot;</span><span class="p">:</span> <span class="n">audio_file</span><span class="p">,</span>
+            <span class="s2">&quot;reference&quot;</span><span class="p">:</span> <span class="n">reference</span><span class="p">,</span>
+            <span class="s2">&quot;hypothesis&quot;</span><span class="p">:</span> <span class="n">hypothesis</span><span class="p">,</span>
+            <span class="s2">&quot;cer&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">S</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="n">I</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span> <span class="k">if</span> <span class="n">N</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;insertions&quot;</span><span class="p">:</span> <span class="n">I</span>  <span class="c1"># 空の正解文でも誤出力の挿入数は記録する</span>
         <span class="p">})</span>
 
     <span class="k">if</span> <span class="n">total_n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"正解の総文字数が0のため、全体CERは定義できません"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;正解の総文字数が0のため、全体CERは定義できません&quot;</span><span class="p">)</span>
     <span class="n">overall_cer</span> <span class="o">=</span> <span class="p">(</span><span class="n">total_s</span> <span class="o">+</span> <span class="n">total_d</span> <span class="o">+</span> <span class="n">total_i</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_n</span>
 
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">"overall_cer"</span><span class="p">:</span> <span class="n">overall_cer</span><span class="p">,</span>
-        <span class="s2">"total_S"</span><span class="p">:</span> <span class="n">total_s</span><span class="p">,</span>
-        <span class="s2">"total_D"</span><span class="p">:</span> <span class="n">total_d</span><span class="p">,</span>
-        <span class="s2">"total_I"</span><span class="p">:</span> <span class="n">total_i</span><span class="p">,</span>
-        <span class="s2">"total_N"</span><span class="p">:</span> <span class="n">total_n</span><span class="p">,</span>
-        <span class="s2">"per_file"</span><span class="p">:</span> <span class="n">results</span>
+        <span class="s2">&quot;overall_cer&quot;</span><span class="p">:</span> <span class="n">overall_cer</span><span class="p">,</span>
+        <span class="s2">&quot;total_S&quot;</span><span class="p">:</span> <span class="n">total_s</span><span class="p">,</span>
+        <span class="s2">&quot;total_D&quot;</span><span class="p">:</span> <span class="n">total_d</span><span class="p">,</span>
+        <span class="s2">&quot;total_I&quot;</span><span class="p">:</span> <span class="n">total_i</span><span class="p">,</span>
+        <span class="s2">&quot;total_N&quot;</span><span class="p">:</span> <span class="n">total_n</span><span class="p">,</span>
+        <span class="s2">&quot;per_file&quot;</span><span class="p">:</span> <span class="n">results</span>
     <span class="p">}</span>
 
 <span class="c1"># 使用例（ディレクトリを用意した場合）</span>
-<span class="c1"># evaluation = evaluate_asr_system("./audio", "./references", model)</span>
-<span class="c1"># print(f"全体CER: {evaluation['overall_cer']:.1%}")</span>
+<span class="c1"># evaluation = evaluate_asr_system(&quot;./audio&quot;, &quot;./references&quot;, model)</span>
+<span class="c1"># print(f&quot;全体CER: {evaluation[&#39;overall_cer&#39;]:.1%}&quot;)</span>
 </code></pre></div>
 <hr />
 <h2 id="google-forms-テスト問題第9回">Google Forms テスト問題（第9回）<a class="headerlink" href="#google-forms-テスト問題第9回" title="Permanent link">&para;</a></h2>

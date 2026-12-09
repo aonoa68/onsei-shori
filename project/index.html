@@ -1202,10 +1202,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#形式a口頭発表標準" class="md-nav__link">
+  <a href="#形式a口頭発表" class="md-nav__link">
     <span class="md-ellipsis">
       
-        形式A：口頭発表（標準）
+        形式A：口頭発表
       
     </span>
   </a>
@@ -2006,10 +2006,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#形式a口頭発表標準" class="md-nav__link">
+  <a href="#形式a口頭発表" class="md-nav__link">
     <span class="md-ellipsis">
       
-        形式A：口頭発表（標準）
+        形式A：口頭発表
       
     </span>
   </a>
@@ -2370,8 +2370,8 @@
 <strong>対象</strong>: 3年生  </p>
 <hr />
 <blockquote>
-<p><strong>神経多様性への配慮</strong><br />
-この科目では、発話・録音・同期オンライン参加が困難な学生のために、複数の提出・発表形式を認めています。どの形式を選んでも評価基準は同一です。形式の選択理由を担当者に説明する必要はありません。不明な点は事前に相談してください。</p>
+<p><strong>提出・発表の形式について</strong><br />
+この科目では、提出と発表の形式を複数用意しています。どの形式を選んでも評価基準は同一です。形式を選んだ理由を担当者に説明する必要はありません。不明な点は事前に相談してください。</p>
 </blockquote>
 <hr />
 <h2 id="目次">目次<a class="headerlink" href="#目次" title="Permanent link">&para;</a></h2>
@@ -2519,14 +2519,14 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">jiwer</span><span class="w"> </span><span class="kn">import</span> <span class="n">wer</span><span class="p">,</span> <span class="n">cer</span>
 
 <span class="c1"># 英語の単語単位の例：5語のうち1語を置換</span>
-<span class="n">reference</span> <span class="o">=</span> <span class="s2">"this is the correct sentence"</span>
-<span class="n">hypothesis</span> <span class="o">=</span> <span class="s2">"this is the correct sent"</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WER: </span><span class="si">{</span><span class="n">wer</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span><span class="w"> </span><span class="n">hypothesis</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>  <span class="c1"># 20.00%</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="s2">&quot;this is the correct sentence&quot;</span>
+<span class="n">hypothesis</span> <span class="o">=</span> <span class="s2">&quot;this is the correct sent&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WER: </span><span class="si">{</span><span class="n">wer</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span><span class="w"> </span><span class="n">hypothesis</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>  <span class="c1"># 20.00%</span>
 
 <span class="c1"># 日本語の文字単位の例：4文字のうち1文字を置換</span>
-<span class="n">reference_ja</span> <span class="o">=</span> <span class="s2">"音声認識"</span>
-<span class="n">hypothesis_ja</span> <span class="o">=</span> <span class="s2">"音声認知"</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CER: </span><span class="si">{</span><span class="n">cer</span><span class="p">(</span><span class="n">reference_ja</span><span class="p">,</span><span class="w"> </span><span class="n">hypothesis_ja</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>  <span class="c1"># 25.00%</span>
+<span class="n">reference_ja</span> <span class="o">=</span> <span class="s2">&quot;音声認識&quot;</span>
+<span class="n">hypothesis_ja</span> <span class="o">=</span> <span class="s2">&quot;音声認知&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CER: </span><span class="si">{</span><span class="n">cer</span><span class="p">(</span><span class="n">reference_ja</span><span class="p">,</span><span class="w"> </span><span class="n">hypothesis_ja</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>  <span class="c1"># 25.00%</span>
 </code></pre></div>
 <p>参照文が1語以上あるとき、WERの百分率表示は次の通り：</p>
 <div class="arithmatex">\[
@@ -2826,7 +2826,7 @@
 <hr />
 <h2 id="発表形式の選択肢">発表形式の選択肢<a class="headerlink" href="#発表形式の選択肢" title="Permanent link">&para;</a></h2>
 <p>すべての形式で評価基準は同一です。どの形式を選ぶかは評価に影響しません。</p>
-<h3 id="形式a口頭発表標準">形式A：口頭発表（標準）<a class="headerlink" href="#形式a口頭発表標準" title="Permanent link">&para;</a></h3>
+<h3 id="形式a口頭発表">形式A：口頭発表<a class="headerlink" href="#形式a口頭発表" title="Permanent link">&para;</a></h3>
 <ul>
 <li>スライドを共有しながら口頭で発表（20〜25分）</li>
 <li>質疑応答あり（5分）。1件の合計は25〜30分</li>

@@ -1878,9 +1878,9 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 </ul>
 <p><strong>WAVファイルの構造</strong>（チャンク構造）:</p>
 <div class="highlight"><pre><span></span><code>[RIFFヘッダ] (12 byte)
-  ├── "RIFF" という4文字のマジックナンバー
+  ├── &quot;RIFF&quot; という4文字のマジックナンバー
   ├── ファイル全体のサイズ − 8（4 byteのサイズ欄）
-  └── "WAVE" という4文字
+  └── &quot;WAVE&quot; という4文字
 
 [fmtチャンク] (基本的なPCMでは 8 byteのチャンクヘッダ＋16 byteの形式情報)
   ├── 音声フォーマット（PCM = 1）
@@ -1984,7 +1984,7 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">uploaded</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
 </code></pre></div>
 <p><strong>講師メモ</strong>:
-次節のコード例は、学生がColab上でそのまま実行できるものを提供する。第6回の演習で詳しくやるため、ここでは「動かしてみる」体験が主目的。</p>
+次節のコード例は、学生がColab上でそのまま実行できるものを提供する。第4回・第6回の演習で詳しくやるため、ここでは「動かしてみる」体験が主目的。</p>
 <hr />
 <h3 id="12-pythonでwavファイルを読む--コード例①wave-モジュール">12. Pythonでwavファイルを読む ― コード例①（wave モジュール）<a class="headerlink" href="#12-pythonでwavファイルを読む--コード例①wave-モジュール" title="Permanent link">&para;</a></h3>
 <p><strong>タイトル</strong>: wave モジュールでヘッダ情報を読む</p>
@@ -1993,9 +1993,9 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="c1"># WAVファイルを開く</span>
-<span class="n">filename</span> <span class="o">=</span> <span class="s2">"sample.wav"</span>   <span class="c1"># 読み込むファイル名（Colabにアップロードしたもの）</span>
+<span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;sample.wav&quot;</span>   <span class="c1"># 読み込むファイル名（Colabにアップロードしたもの）</span>
 
-<span class="k">with</span> <span class="n">wave</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">wave</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf</span><span class="p">:</span>
     <span class="c1"># ヘッダ情報を取得</span>
     <span class="n">n_channels</span> <span class="o">=</span> <span class="n">wf</span><span class="o">.</span><span class="n">getnchannels</span><span class="p">()</span>     <span class="c1"># チャンネル数（1=モノラル, 2=ステレオ）</span>
     <span class="n">sample_width</span> <span class="o">=</span> <span class="n">wf</span><span class="o">.</span><span class="n">getsampwidth</span><span class="p">()</span>   <span class="c1"># サンプルごとのバイト数（2 = 16bit）</span>
@@ -2003,25 +2003,25 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
     <span class="n">n_frames</span> <span class="o">=</span> <span class="n">wf</span><span class="o">.</span><span class="n">getnframes</span><span class="p">()</span>         <span class="c1"># フレーム数＝1チャンネルあたりのサンプル数</span>
     <span class="n">duration</span> <span class="o">=</span> <span class="n">n_frames</span> <span class="o">/</span> <span class="n">frame_rate</span>   <span class="c1"># 音声の長さ（秒）</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"チャンネル数: </span><span class="si">{</span><span class="n">n_channels</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ビット深度: </span><span class="si">{</span><span class="n">sample_width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="si">}</span><span class="s2"> bit"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"サンプリングレート: </span><span class="si">{</span><span class="n">frame_rate</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"フレーム数（各チャンネルのサンプル数）: </span><span class="si">{</span><span class="n">n_frames</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"音声の長さ: </span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> 秒"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;チャンネル数: </span><span class="si">{</span><span class="n">n_channels</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ビット深度: </span><span class="si">{</span><span class="n">sample_width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="si">}</span><span class="s2"> bit&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;サンプリングレート: </span><span class="si">{</span><span class="n">frame_rate</span><span class="si">}</span><span class="s2"> Hz&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;フレーム数（各チャンネルのサンプル数）: </span><span class="si">{</span><span class="n">n_frames</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;音声の長さ: </span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> 秒&quot;</span><span class="p">)</span>
 
     <span class="c1"># この例は16 bit整数PCM専用。別のビット深度をint16として読まない</span>
     <span class="k">if</span> <span class="n">sample_width</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"この例では16 bit整数PCMのWAVを選んでください"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;この例では16 bit整数PCMのWAVを選んでください&quot;</span><span class="p">)</span>
 
     <span class="c1"># 波形データを読み込む</span>
     <span class="n">raw_data</span> <span class="o">=</span> <span class="n">wf</span><span class="o">.</span><span class="n">readframes</span><span class="p">(</span><span class="n">n_frames</span><span class="p">)</span>    <span class="c1"># バイト列として取得</span>
 
 <span class="c1"># バイト列を数値配列（numpy array）に変換</span>
-<span class="n">audio_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">raw_data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"&lt;i2"</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_channels</span><span class="p">)</span>
+<span class="n">audio_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">raw_data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;&lt;i2&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_channels</span><span class="p">)</span>
 <span class="c1"># little-endian int16。形状は（フレーム数, チャンネル数）</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">波形データの形状: </span><span class="si">{</span><span class="n">audio_data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"最小値: </span><span class="si">{</span><span class="n">audio_data</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">, 最大値: </span><span class="si">{</span><span class="n">audio_data</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">波形データの形状: </span><span class="si">{</span><span class="n">audio_data</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;最小値: </span><span class="si">{</span><span class="n">audio_data</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">, 最大値: </span><span class="si">{</span><span class="n">audio_data</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>出力例</strong>:
 <div class="highlight"><pre><span></span><code>チャンネル数: 1
@@ -2046,17 +2046,17 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Audio</span>
 
 <span class="c1"># --- librosaでWAVファイルを読み込む ---</span>
-<span class="n">filename</span> <span class="o">=</span> <span class="s2">"sample.wav"</span>
+<span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;sample.wav&quot;</span>
 
 <span class="c1"># y: 浮動小数点の波形。整数PCMは通常-1〜1程度にスケーリングされる</span>
 <span class="c1"># ピークを1にそろえる正規化ではない。float WAVなどでは範囲外もあり得る</span>
 <span class="c1"># sr: サンプリングレート</span>
 <span class="n">y</span><span class="p">,</span> <span class="n">sr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 元レートを保持し、モノラル化</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"サンプリングレート: </span><span class="si">{</span><span class="n">sr</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"波形データの長さ: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2"> サンプル"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"音声の長さ: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sr</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> 秒"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"データ型: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># float32 のはず</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;サンプリングレート: </span><span class="si">{</span><span class="n">sr</span><span class="si">}</span><span class="s2"> Hz&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;波形データの長さ: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2"> サンプル&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;音声の長さ: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sr</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> 秒&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;データ型: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># float32 のはず</span>
 
 <span class="c1"># --- 波形を可視化する ---</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
@@ -2064,12 +2064,12 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 <span class="c1"># 横軸を「秒」にするために時間軸を作る</span>
 <span class="n">time_axis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="o">/</span> <span class="n">sr</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time_axis</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'steelblue'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"時間 (秒)"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"振幅"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"音声波形 (</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time_axis</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;steelblue&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;時間 (秒)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;振幅&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;音声波形 (</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="n">sr</span><span class="p">])</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
@@ -2089,17 +2089,17 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">librosa</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">filename</span> <span class="o">=</span> <span class="s2">"stereo_sample.wav"</span>   <span class="c1"># ステレオファイルの例</span>
+<span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;stereo_sample.wav&quot;</span>   <span class="c1"># ステレオファイルの例</span>
 
 <span class="c1"># ステレオの場合: mono=False で2チャンネルを保持</span>
 <span class="n">y_stereo</span><span class="p">,</span> <span class="n">sr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mono</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ステレオデータの形状: </span><span class="si">{</span><span class="n">y_stereo</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ステレオデータの形状: </span><span class="si">{</span><span class="n">y_stereo</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="c1"># → (2, n_samples) : 2行がL/Rチャンネル</span>
 
 <span class="c1"># この例は2チャンネルのファイルを対象とする</span>
 <span class="k">if</span> <span class="n">y_stereo</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">y_stereo</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"この例では2チャンネルの音声ファイルを選んでください"</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;この例では2チャンネルの音声ファイルを選んでください&quot;</span><span class="p">)</span>
 
 <span class="c1"># 左右チャンネルを分離</span>
 <span class="n">y_left</span> <span class="o">=</span> <span class="n">y_stereo</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>    <span class="c1"># Lチャンネル</span>
@@ -2107,12 +2107,12 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 
 <span class="c1"># モノラルに変換（L+Rの平均）</span>
 <span class="n">y_mono</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">y_stereo</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"モノラル変換後の形状: </span><span class="si">{</span><span class="n">y_mono</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;モノラル変換後の形状: </span><span class="si">{</span><span class="n">y_mono</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 <span class="c1"># --- データの正規化 ---</span>
 <span class="c1"># int16 の波形を [-1.0, 1.0) にスケーリングする（ピーク正規化ではない）</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize_int16</span><span class="p">(</span><span class="n">audio_int16</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""int16の全符号範囲を約-1〜1のfloat32に対応させる"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;int16の全符号範囲を約-1〜1のfloat32に対応させる&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">audio_int16</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">/</span> <span class="mf">32768.0</span>
 
 <span class="c1"># 使い方（wave モジュールで取得した audio_data に適用）</span>
@@ -2127,14 +2127,14 @@ $<span class="arithmatex">\(= \frac{44100 \times 16 \times 2}{8} = 176,400 \text
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Audio</span><span class="p">,</span> <span class="n">display</span>
 
 <span class="c1"># 元ファイルを読み込む（元のサンプリングレートを保持）</span>
-<span class="n">y_original</span><span class="p">,</span> <span class="n">sr_original</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"sample.wav"</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">y_original</span><span class="p">,</span> <span class="n">sr_original</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sample.wav&quot;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"元のサンプリングレート: </span><span class="si">{</span><span class="n">sr_original</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;元のサンプリングレート: </span><span class="si">{</span><span class="n">sr_original</span><span class="si">}</span><span class="s2"> Hz&quot;</span><span class="p">)</span>
 
 <span class="c1"># 異なるサンプリングレートにリサンプリングして比較</span>
 <span class="k">for</span> <span class="n">target_sr</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">8000</span><span class="p">,</span> <span class="mi">16000</span><span class="p">,</span> <span class="mi">22050</span><span class="p">,</span> <span class="mi">44100</span><span class="p">]:</span>
     <span class="n">y_resampled</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="n">y_original</span><span class="p">,</span> <span class="n">orig_sr</span><span class="o">=</span><span class="n">sr_original</span><span class="p">,</span> <span class="n">target_sr</span><span class="o">=</span><span class="n">target_sr</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">--- </span><span class="si">{</span><span class="n">target_sr</span><span class="si">}</span><span class="s2"> Hz ---"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- </span><span class="si">{</span><span class="n">target_sr</span><span class="si">}</span><span class="s2"> Hz ---&quot;</span><span class="p">)</span>
     <span class="n">display</span><span class="p">(</span><span class="n">Audio</span><span class="p">(</span><span class="n">y_resampled</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="n">target_sr</span><span class="p">))</span>
 </code></pre></div>
 <p><strong>体験の目的</strong>:
@@ -2290,8 +2290,8 @@ fmtチャンクは符号化方式・チャンネル数・サンプリングレ�
 <h3 id="問5">問5<a class="headerlink" href="#問5" title="Permanent link">&para;</a></h3>
 <p>次のPythonコードを実行した際の出力として正しいものはどれか。</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">librosa</span>
-<span class="n">y</span><span class="p">,</span> <span class="n">sr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"voice.wav"</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"サンプル数: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2">, サンプリングレート: </span><span class="si">{</span><span class="n">sr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">y</span><span class="p">,</span> <span class="n">sr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;voice.wav&quot;</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;サンプル数: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2">, サンプリングレート: </span><span class="si">{</span><span class="n">sr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p>voice.wav の実際のサンプリングレートが 16,000 Hz で、音声の長さが 3 秒だとする。</p>
 <p>A) サンプル数: 8000, サンプリングレート: 16000<br />

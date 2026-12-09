@@ -2259,9 +2259,9 @@
 <li><strong>ブランクを除去する</strong>：<code>a_b__b</code> → <code>a_b_b</code> → <code>abb</code>（<code>_</code>は<span class="arithmatex">\(\epsilon\)</span>）</li>
 </ol>
 <p>ブランクを挟んだ2つの<code>b</code>は、別のラベルとして残る。ブランクは「ここではラベルを出さない」という記号で、無音を直接意味するものではない。</p>
-<div class="highlight"><pre><span></span><code>例: 目標文字列 "cat"
+<div class="highlight"><pre><span></span><code>例: 目標文字列 &quot;cat&quot;
 
-あり得るCTC出力パス（すべて "cat" に対応）:
+あり得るCTC出力パス（すべて &quot;cat&quot; に対応）:
   c c a a t t (繰り返し除去→cat)
   c _ a _ t _ (ブランク除去→cat)
   _ c a t _ _ (ブランク除去→cat)
@@ -2601,12 +2601,12 @@ Transformerデコーダ（自己回帰）
 <p>次の例は、<code>transformers</code>とPyTorch、音声ファイルのデコード用FFmpegが導入された環境を想定する。後の実習では<code>openai-whisper</code>を直接使う。</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
 
-<span class="n">asr</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"automatic-speech-recognition"</span><span class="p">,</span>
-               <span class="n">model</span><span class="o">=</span><span class="s2">"openai/whisper-small"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
+<span class="n">asr</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">&quot;automatic-speech-recognition&quot;</span><span class="p">,</span>
+               <span class="n">model</span><span class="o">=</span><span class="s2">&quot;openai/whisper-small&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">&quot;cpu&quot;</span><span class="p">)</span>
 <span class="c1"># 短い日本語の音声ファイルの例</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">asr</span><span class="p">(</span><span class="s2">"audio.wav"</span><span class="p">,</span>
-             <span class="n">generate_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"language"</span><span class="p">:</span> <span class="s2">"japanese"</span><span class="p">,</span> <span class="s2">"task"</span><span class="p">:</span> <span class="s2">"transcribe"</span><span class="p">})</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">asr</span><span class="p">(</span><span class="s2">&quot;audio.wav&quot;</span><span class="p">,</span>
+             <span class="n">generate_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;language&quot;</span><span class="p">:</span> <span class="s2">&quot;japanese&quot;</span><span class="p">,</span> <span class="s2">&quot;task&quot;</span><span class="p">:</span> <span class="s2">&quot;transcribe&quot;</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">])</span>
 </code></pre></div>
 <p><a href="https://huggingface.co/docs/transformers/main_classes/pipelines#transformers.AutomaticSpeechRecognitionPipeline">APIの説明</a>。モデルの初回利用時には重みをダウンロードする。</p>
 <hr />
@@ -2633,15 +2633,15 @@ Transformerデコーダ（自己回帰）
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">whisper</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-<span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"使用デバイス:"</span><span class="p">,</span> <span class="n">device</span><span class="p">)</span>
+<span class="n">device</span> <span class="o">=</span> <span class="s2">&quot;cuda&quot;</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;cpu&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;使用デバイス:&quot;</span><span class="p">,</span> <span class="n">device</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="step-3-モデルのロード">Step 3: モデルのロード<a class="headerlink" href="#step-3-モデルのロード" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># 日本語なので .en の付かない多言語版を使う</span>
-<span class="c1"># メモリや待ち時間に応じて "base" / "tiny" に変更できる</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">whisper</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"small"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
-<span class="n">decode_options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fp16"</span><span class="p">:</span> <span class="n">device</span> <span class="o">==</span> <span class="s2">"cuda"</span><span class="p">}</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"モデルパラメータ数: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># メモリや待ち時間に応じて &quot;base&quot; / &quot;tiny&quot; に変更できる</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">whisper</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">&quot;small&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+<span class="n">decode_options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;fp16&quot;</span><span class="p">:</span> <span class="n">device</span> <span class="o">==</span> <span class="s2">&quot;cuda&quot;</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;モデルパラメータ数: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="step-4-音声ファイルの認識">Step 4: 音声ファイルの認識<a class="headerlink" href="#step-4-音声ファイルの認識" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
@@ -2649,17 +2649,17 @@ Transformerデコーダ（自己回帰）
 <span class="c1"># 短い音声ファイルを1つ選ぶ</span>
 <span class="n">uploaded</span> <span class="o">=</span> <span class="n">files</span><span class="o">.</span><span class="n">upload</span><span class="p">()</span>
 <span class="k">if</span> <span class="ow">not</span> <span class="n">uploaded</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"音声ファイルを1つ選んでください"</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;音声ファイルを1つ選んでください&quot;</span><span class="p">)</span>
 <span class="n">file_path</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">uploaded</span><span class="p">))</span>
 
 <span class="n">result_file</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span>
-    <span class="n">file_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"transcribe"</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"認識結果:"</span><span class="p">,</span> <span class="n">result_file</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+    <span class="n">file_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">&quot;transcribe&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;認識結果:&quot;</span><span class="p">,</span> <span class="n">result_file</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">])</span>
 
 <span class="c1"># これはセグメント単位のタイムスタンプ</span>
-<span class="k">for</span> <span class="n">segment</span> <span class="ow">in</span> <span class="n">result_file</span><span class="p">[</span><span class="s2">"segments"</span><span class="p">]:</span>
-    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">segment</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">segment</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">start</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s → </span><span class="si">{</span><span class="n">end</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s] </span><span class="si">{</span><span class="n">segment</span><span class="p">[</span><span class="s1">'text'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">segment</span> <span class="ow">in</span> <span class="n">result_file</span><span class="p">[</span><span class="s2">&quot;segments&quot;</span><span class="p">]:</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">segment</span><span class="p">[</span><span class="s2">&quot;start&quot;</span><span class="p">],</span> <span class="n">segment</span><span class="p">[</span><span class="s2">&quot;end&quot;</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">start</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s → </span><span class="si">{</span><span class="n">end</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s] </span><span class="si">{</span><span class="n">segment</span><span class="p">[</span><span class="s1">&#39;text&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="step-5-google-colabでマイク録音して認識">Step 5: Google Colabでマイク録音して認識<a class="headerlink" href="#step-5-google-colabでマイク録音して認識" title="Permanent link">&para;</a></h3>
 <p>Colabを開いているブラウザでマイクの使用を許可する。録音データの形式はブラウザによって異なるので、WAVと仮定せず、FFmpegで内容を判別して変換する（<a href="https://www.w3.org/TR/mediastream-recording/">MediaRecorder仕様</a>）。</p>
@@ -2669,7 +2669,7 @@ Transformerデコーダ（自己回帰）
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
 
 <span class="c1"># eval_jsへ渡す関数は、録音完了後のデータURLで解決するPromiseを返す</span>
-<span class="n">RECORD_JS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""</span>
+<span class="n">RECORD_JS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;&quot;&quot;</span>
 <span class="s2">async (durationMs) =&gt; {</span>
 <span class="s2">  const stream = await navigator.mediaDevices.getUserMedia({audio: true});</span>
 <span class="s2">  try {</span>
@@ -2686,11 +2686,11 @@ Transformerデコーダ（自己回帰）
 <span class="s2">      };</span>
 <span class="s2">      recorder.onerror = e =&gt; {</span>
 <span class="s2">        clearTimeout(timer);</span>
-<span class="s2">        reject(e.error || new Error("録音に失敗しました"));</span>
+<span class="s2">        reject(e.error || new Error(&quot;録音に失敗しました&quot;));</span>
 <span class="s2">      };</span>
 <span class="s2">      recorder.start();</span>
 <span class="s2">      timer = setTimeout(() =&gt; {</span>
-<span class="s2">        if (recorder.state !== "inactive") recorder.stop();</span>
+<span class="s2">        if (recorder.state !== &quot;inactive&quot;) recorder.stop();</span>
 <span class="s2">      }, durationMs);</span>
 <span class="s2">    });</span>
 <span class="s2">    return await new Promise((resolve, reject) =&gt; {</span>
@@ -2703,27 +2703,27 @@ Transformerデコーダ（自己回帰）
 <span class="s2">    stream.getTracks().forEach(track =&gt; track.stop());</span>
 <span class="s2">  }</span>
 <span class="s2">}</span>
-<span class="s2">"""</span>
+<span class="s2">&quot;&quot;&quot;</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">record_audio</span><span class="p">(</span><span class="n">sec</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""録音を待ち、16 kHz・モノラルのPCM WAVへ変換する。"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;録音を待ち、16 kHz・モノラルのPCM WAVへ変換する。&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">sec</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"録音時間は正の秒数にしてください"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sec</span><span class="si">}</span><span class="s2">秒間録音します。マイクの許可後に話してください。"</span><span class="p">)</span>
-    <span class="n">data_url</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">eval_js</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">RECORD_JS</span><span class="si">}</span><span class="s2">)(</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">sec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
-    <span class="n">raw_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"recording_input.bin"</span><span class="p">)</span>
-    <span class="n">raw_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data_url</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;録音時間は正の秒数にしてください&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">sec</span><span class="si">}</span><span class="s2">秒間録音します。マイクの許可後に話してください。&quot;</span><span class="p">)</span>
+    <span class="n">data_url</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">eval_js</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">RECORD_JS</span><span class="si">}</span><span class="s2">)(</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">sec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+    <span class="n">raw_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;recording_input.bin&quot;</span><span class="p">)</span>
+    <span class="n">raw_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">b64decode</span><span class="p">(</span><span class="n">data_url</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]))</span>
     <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span>
-        <span class="s2">"ffmpeg"</span><span class="p">,</span> <span class="s2">"-y"</span><span class="p">,</span> <span class="s2">"-hide_banner"</span><span class="p">,</span> <span class="s2">"-loglevel"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span>
-        <span class="s2">"-i"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">raw_path</span><span class="p">),</span> <span class="s2">"-ac"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"-ar"</span><span class="p">,</span> <span class="s2">"16000"</span><span class="p">,</span>
-        <span class="s2">"-c:a"</span><span class="p">,</span> <span class="s2">"pcm_s16le"</span><span class="p">,</span> <span class="s2">"recorded.wav"</span>
+        <span class="s2">&quot;ffmpeg&quot;</span><span class="p">,</span> <span class="s2">&quot;-y&quot;</span><span class="p">,</span> <span class="s2">&quot;-hide_banner&quot;</span><span class="p">,</span> <span class="s2">&quot;-loglevel&quot;</span><span class="p">,</span> <span class="s2">&quot;error&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;-i&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">raw_path</span><span class="p">),</span> <span class="s2">&quot;-ac&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;-ar&quot;</span><span class="p">,</span> <span class="s2">&quot;16000&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;-c:a&quot;</span><span class="p">,</span> <span class="s2">&quot;pcm_s16le&quot;</span><span class="p">,</span> <span class="s2">&quot;recorded.wav&quot;</span>
     <span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">return</span> <span class="s2">"recorded.wav"</span>
+    <span class="k">return</span> <span class="s2">&quot;recorded.wav&quot;</span>
 
 <span class="n">recorded_path</span> <span class="o">=</span> <span class="n">record_audio</span><span class="p">(</span><span class="n">sec</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="n">result_mic</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span>
-    <span class="n">recorded_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"transcribe"</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"認識結果:"</span><span class="p">,</span> <span class="n">result_mic</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+    <span class="n">recorded_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">&quot;transcribe&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;認識結果:&quot;</span><span class="p">,</span> <span class="n">result_mic</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">])</span>
 </code></pre></div>
 <p>ブラウザの録音が利用できない場合は、端末で録音した音声をStep 4でアップロードして同じ分析を行える。</p>
 <h3 id="step-6-様々なオプションを試す">Step 6: 様々なオプションを試す<a class="headerlink" href="#step-6-様々なオプションを試す" title="Permanent link">&para;</a></h3>
@@ -2732,15 +2732,15 @@ Transformerデコーダ（自己回帰）
 <span class="n">audio_path</span> <span class="o">=</span> <span class="n">file_path</span>
 
 <span class="n">result_ja</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span>
-    <span class="n">audio_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"transcribe"</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
+    <span class="n">audio_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">&quot;transcribe&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
 <span class="n">result_auto</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span>
-    <span class="n">audio_path</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"transcribe"</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
+    <span class="n">audio_path</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">&quot;transcribe&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
 <span class="n">result_en</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span>
-    <span class="n">audio_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">"translate"</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
+    <span class="n">audio_path</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="s2">&quot;translate&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_options</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"日本語認識: </span><span class="si">{</span><span class="n">result_ja</span><span class="p">[</span><span class="s1">'text'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"自動検出言語: </span><span class="si">{</span><span class="n">result_auto</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'language'</span><span class="p">,</span><span class="w"> </span><span class="s1">'不明'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"英語翻訳: </span><span class="si">{</span><span class="n">result_en</span><span class="p">[</span><span class="s1">'text'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;日本語認識: </span><span class="si">{</span><span class="n">result_ja</span><span class="p">[</span><span class="s1">&#39;text&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;自動検出言語: </span><span class="si">{</span><span class="n">result_auto</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;language&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;不明&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;英語翻訳: </span><span class="si">{</span><span class="n">result_en</span><span class="p">[</span><span class="s1">&#39;text&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p><code>translate</code>の出力先は英語。翻訳文は日本語の正解文に対するCERでは評価しない。</p>
 <h3 id="step-7-認識精度の確認">Step 7: 認識精度の確認<a class="headerlink" href="#step-7-認識精度の確認" title="Permanent link">&para;</a></h3>
@@ -2748,15 +2748,15 @@ Transformerデコーダ（自己回帰）
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">jiwer</span><span class="w"> </span><span class="kn">import</span> <span class="n">cer</span>
 
 <span class="c1"># audio_pathで実際に話された内容へ必ず書き換える</span>
-<span class="n">reference</span> <span class="o">=</span> <span class="s2">"今日の天気はとても良くて気持ちがいい"</span>
-<span class="n">hypothesis</span> <span class="o">=</span> <span class="n">result_ja</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">reference</span> <span class="o">=</span> <span class="s2">&quot;今日の天気はとても良くて気持ちがいい&quot;</span>
+<span class="n">hypothesis</span> <span class="o">=</span> <span class="n">result_ja</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 <span class="n">reference</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"正解: </span><span class="si">{</span><span class="n">reference</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"認識: </span><span class="si">{</span><span class="n">hypothesis</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;正解: </span><span class="si">{</span><span class="n">reference</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;認識: </span><span class="si">{</span><span class="n">hypothesis</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="c1"># この例は両端の空白だけを除き、句読点などは残して評価</span>
 <span class="n">cer_value</span> <span class="o">=</span> <span class="n">cer</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="n">hypothesis</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CER（文字誤り率）: </span><span class="si">{</span><span class="n">cer_value</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CER（文字誤り率）: </span><span class="si">{</span><span class="n">cer_value</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <p>CERは編集距離を正解の文字数で割った値で、挿入が多いと100%を超えることもある。1例の結果は、その条件全体の性能を代表するとは限らない。</p>
 <hr />

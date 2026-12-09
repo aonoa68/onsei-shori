@@ -692,10 +692,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#参加方法と配慮事項" class="md-nav__link">
+  <a href="#この回の進め方" class="md-nav__link">
     <span class="md-ellipsis">
       
-        参加方法と配慮事項
+        この回の進め方
       
     </span>
   </a>
@@ -1450,10 +1450,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#参加方法と配慮事項" class="md-nav__link">
+  <a href="#この回の進め方" class="md-nav__link">
     <span class="md-ellipsis">
       
-        参加方法と配慮事項
+        この回の進め方
       
     </span>
   </a>
@@ -2065,9 +2065,8 @@
 <p><strong>技術への接続</strong>：テキストから意味ラベルを予測するモデルが、音声の響きまで明示的に利用しているとは限らない。音象徴を利用できるか調べるには、入力表現・学習データ・評価課題を決めて検証する必要がある。</p>
 <p><strong>問い</strong>：新しい製品名を機械に考えさせるとき、音の印象をどう扱うか。</p>
 <hr />
-<h2 id="参加方法と配慮事項">参加方法と配慮事項<a class="headerlink" href="#参加方法と配慮事項" title="Permanent link">&para;</a></h2>
+<h2 id="この回の進め方">この回の進め方<a class="headerlink" href="#この回の進め方" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>神経多様性・多様な参加スタイルへの配慮</strong></p>
 <p>この回はCBT・動画形式のため、<strong>自分のペースで</strong>進めてください。</p>
 <ul>
 <li>動画は一時停止・巻き戻し・字幕表示を活用してください</li>
@@ -2084,8 +2083,6 @@
 [2] Python実習（Google Colab）を実行する
         ↓
 [3] CBTテスト（5問）に挑戦する
-        ↓
-[4] 小課題を提出する（任意・加点）
 </code></pre></div>
 <hr />
 <h2 id="スライド講義">スライド講義<a class="headerlink" href="#スライド講義" title="Permanent link">&para;</a></h2>
@@ -2218,16 +2215,16 @@ DM：エラー処理 or 誤った応答
 
 スロット抽出結果：
 {
-  "departure_city": "東京",
-  "destination_city": "福岡",
-  "travel_date": "来週の金曜日",
-  "transport_mode": "飛行機"
+  &quot;departure_city&quot;: &quot;東京&quot;,
+  &quot;destination_city&quot;: &quot;福岡&quot;,
+  &quot;travel_date&quot;: &quot;来週の金曜日&quot;,
+  &quot;transport_mode&quot;: &quot;飛行機&quot;
 }
 
 未充填スロット：
 {
-  "passenger_count": None,  → 質問が必要
-  "seat_class": None        → 質問が必要（またはデフォルト値）
+  &quot;passenger_count&quot;: None,  → 質問が必要
+  &quot;seat_class&quot;: None        → 質問が必要（またはデフォルト値）
 }
 </code></pre></div>
 <p><strong>スロット充填の難しさ</strong>
@@ -2349,15 +2346,15 @@ ASR出力の例：「新宿から新橋まで」（目的地の誤認識）
 出力：次の行動（質問する・検索する・予約する・応答する等）
 </code></pre></div>
 <h4 id="ルールベースdm">ルールベースDM<a class="headerlink" href="#ルールベースdm" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>if intent == "鉄道予約":
+<div class="highlight"><pre><span></span><code>if intent == &quot;鉄道予約&quot;:
     if departure_city is None:
-        action = "出発地を質問する"
+        action = &quot;出発地を質問する&quot;
     elif destination_city is None:
-        action = "目的地を質問する"
+        action = &quot;目的地を質問する&quot;
     elif travel_date is None:
-        action = "日時を質問する"
+        action = &quot;日時を質問する&quot;
     else:
-        action = "予約APIを呼び出す"
+        action = &quot;予約APIを呼び出す&quot;
 </code></pre></div>
 <p><strong>利点</strong>：動作が予測可能、デバッグ容易、ドメイン知識が明示的に組み込める<br />
 <strong>欠点</strong>：ルールの数が増えると管理困難、想定外の入力に弱い</p>
@@ -2365,8 +2362,8 @@ ASR出力の例：「新宿から新橋まで」（目的地の誤認識）
 <p><strong>ベイズ的対話状態追跡（Bayesian DST）</strong></p>
 <div class="highlight"><pre><span></span><code>スロット値の候補に対する不確実性を分布として管理する概念例：
 {
-  "departure_city": {"東京": 0.9, "京都": 0.1},
-  "travel_date": {"明日": 0.7, "明後日": 0.3}
+  &quot;departure_city&quot;: {&quot;東京&quot;: 0.9, &quot;京都&quot;: 0.1},
+  &quot;travel_date&quot;: {&quot;明日&quot;: 0.7, &quot;明後日&quot;: 0.3}
 }
 </code></pre></div>
 <p><strong>強化学習DM</strong></p>
@@ -2464,7 +2461,7 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
 <p>対話管理の出力（行動・情報）を自然な文に変換するモジュールです。</p>
 <p><strong>テンプレートベース</strong></p>
 <div class="highlight"><pre><span></span><code><span class="n">templates</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"weather_response"</span><span class="p">:</span> <span class="s2">"今日の</span><span class="si">{city}</span><span class="s2">の天気は</span><span class="si">{weather}</span><span class="s2">です。最高気温は</span><span class="si">{temp}</span><span class="s2">度です。"</span><span class="p">,</span>
+    <span class="s2">&quot;weather_response&quot;</span><span class="p">:</span> <span class="s2">&quot;今日の</span><span class="si">{city}</span><span class="s2">の天気は</span><span class="si">{weather}</span><span class="s2">です。最高気温は</span><span class="si">{temp}</span><span class="s2">度です。&quot;</span><span class="p">,</span>
 <span class="p">}</span>
 <span class="c1"># 例：「今日の東京の天気は晴れです。最高気温は25度です。」</span>
 </code></pre></div>
@@ -2633,19 +2630,19 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
 <span class="c1"># Google音声認識サービスへ音声を送信する例。</span>
 <span class="c1"># Google Cloud Speech-to-Text用の recognize_google_cloud とは別の関数。</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">recognize_from_file</span><span class="p">(</span><span class="n">audio_file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""PCM WAV・AIFF・FLACなど、AudioFileが対応するファイルを認識する。"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;PCM WAV・AIFF・FLACなど、AudioFileが対応するファイルを認識する。&quot;&quot;&quot;</span>
     <span class="n">recognizer</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">Recognizer</span><span class="p">()</span>
     <span class="n">recognizer</span><span class="o">.</span><span class="n">operation_timeout</span> <span class="o">=</span> <span class="mi">20</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">sr</span><span class="o">.</span><span class="n">AudioFile</span><span class="p">(</span><span class="n">audio_file_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
             <span class="n">audio</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">record</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja-JP"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja-JP&quot;</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">sr</span><span class="o">.</span><span class="n">UnknownValueError</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"音声を認識できませんでした"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;音声を認識できませんでした&quot;</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">sr</span><span class="o">.</span><span class="n">RequestError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"認識サービスへの接続エラー: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;認識サービスへの接続エラー: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ファイルを読み込めません: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ファイルを読み込めません: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">None</span>
 
 <span class="c1"># この関数はローカルPC用。Colabの通常のクラウドランタイムでは使わない。</span>
@@ -2655,43 +2652,43 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
     <span class="n">recognizer</span><span class="o">.</span><span class="n">operation_timeout</span> <span class="o">=</span> <span class="mi">20</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">sr</span><span class="o">.</span><span class="n">Microphone</span><span class="p">()</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">"周囲の音を測ります。1秒ほど発話を控えてください"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;周囲の音を測ります。1秒ほど発話を控えてください&quot;</span><span class="p">)</span>
             <span class="n">recognizer</span><span class="o">.</span><span class="n">adjust_for_ambient_noise</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">"話してください..."</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;話してください...&quot;</span><span class="p">)</span>
             <span class="n">audio</span> <span class="o">=</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">phrase_time_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"ja-JP"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">recognizer</span><span class="o">.</span><span class="n">recognize_google</span><span class="p">(</span><span class="n">audio</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja-JP&quot;</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">sr</span><span class="o">.</span><span class="n">WaitTimeoutError</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"待ち時間内に発話が始まりませんでした"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;待ち時間内に発話が始まりませんでした&quot;</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">sr</span><span class="o">.</span><span class="n">UnknownValueError</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"音声を認識できませんでした"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;音声を認識できませんでした&quot;</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">sr</span><span class="o">.</span><span class="n">RequestError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"認識サービスへの接続エラー: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;認識サービスへの接続エラー: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"マイクを利用できません: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;マイクを利用できません: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">None</span>
 
 <span class="c1"># 特定の用途のキーワードを先に調べ、「教えて」等の一般的な検索語は後で使う。</span>
 <span class="n">INTENT_PATTERNS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"天気確認"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"天気"</span><span class="p">,</span> <span class="s2">"気温"</span><span class="p">,</span> <span class="s2">"雨"</span><span class="p">,</span> <span class="s2">"晴れ"</span><span class="p">,</span> <span class="s2">"曇り"</span><span class="p">],</span>
-    <span class="s2">"時刻確認"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"今何時"</span><span class="p">,</span> <span class="s2">"現在の時刻"</span><span class="p">,</span> <span class="s2">"今の時間"</span><span class="p">],</span>
-    <span class="s2">"アラーム設定"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"アラーム"</span><span class="p">,</span> <span class="s2">"目覚まし"</span><span class="p">,</span> <span class="s2">"起こして"</span><span class="p">],</span>
-    <span class="s2">"ミュージック再生"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"音楽"</span><span class="p">,</span> <span class="s2">"曲"</span><span class="p">,</span> <span class="s2">"再生"</span><span class="p">,</span> <span class="s2">"聴かせて"</span><span class="p">,</span> <span class="s2">"歌"</span><span class="p">],</span>
-    <span class="s2">"電気操作"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"電気"</span><span class="p">,</span> <span class="s2">"ライト"</span><span class="p">,</span> <span class="s2">"照明"</span><span class="p">],</span>
+    <span class="s2">&quot;天気確認&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;天気&quot;</span><span class="p">,</span> <span class="s2">&quot;気温&quot;</span><span class="p">,</span> <span class="s2">&quot;雨&quot;</span><span class="p">,</span> <span class="s2">&quot;晴れ&quot;</span><span class="p">,</span> <span class="s2">&quot;曇り&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;時刻確認&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;今何時&quot;</span><span class="p">,</span> <span class="s2">&quot;現在の時刻&quot;</span><span class="p">,</span> <span class="s2">&quot;今の時間&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;アラーム設定&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;アラーム&quot;</span><span class="p">,</span> <span class="s2">&quot;目覚まし&quot;</span><span class="p">,</span> <span class="s2">&quot;起こして&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;ミュージック再生&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;音楽&quot;</span><span class="p">,</span> <span class="s2">&quot;曲&quot;</span><span class="p">,</span> <span class="s2">&quot;再生&quot;</span><span class="p">,</span> <span class="s2">&quot;聴かせて&quot;</span><span class="p">,</span> <span class="s2">&quot;歌&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;電気操作&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;電気&quot;</span><span class="p">,</span> <span class="s2">&quot;ライト&quot;</span><span class="p">,</span> <span class="s2">&quot;照明&quot;</span><span class="p">],</span>
 <span class="p">}</span>
-<span class="n">SEARCH_KEYWORDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"検索"</span><span class="p">,</span> <span class="s2">"調べて"</span><span class="p">,</span> <span class="s2">"教えて"</span><span class="p">,</span> <span class="s2">"どこ"</span><span class="p">,</span> <span class="s2">"いつ"</span><span class="p">,</span> <span class="s2">"誰"</span><span class="p">]</span>
-<span class="n">LOCATION_KEYWORDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"東京"</span><span class="p">,</span> <span class="s2">"大阪"</span><span class="p">,</span> <span class="s2">"札幌"</span><span class="p">,</span> <span class="s2">"福岡"</span><span class="p">,</span> <span class="s2">"名古屋"</span><span class="p">,</span> <span class="s2">"京都"</span><span class="p">,</span> <span class="s2">"横浜"</span><span class="p">,</span> <span class="s2">"神戸"</span><span class="p">]</span>
-<span class="n">TIME_KEYWORDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"明後日"</span><span class="p">,</span> <span class="s2">"明日"</span><span class="p">,</span> <span class="s2">"今日"</span><span class="p">,</span> <span class="s2">"来週"</span><span class="p">,</span> <span class="s2">"今週"</span><span class="p">,</span> <span class="s2">"午前"</span><span class="p">,</span> <span class="s2">"午後"</span><span class="p">,</span> <span class="s2">"朝"</span><span class="p">,</span> <span class="s2">"夜"</span><span class="p">]</span>
+<span class="n">SEARCH_KEYWORDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;検索&quot;</span><span class="p">,</span> <span class="s2">&quot;調べて&quot;</span><span class="p">,</span> <span class="s2">&quot;教えて&quot;</span><span class="p">,</span> <span class="s2">&quot;どこ&quot;</span><span class="p">,</span> <span class="s2">&quot;いつ&quot;</span><span class="p">,</span> <span class="s2">&quot;誰&quot;</span><span class="p">]</span>
+<span class="n">LOCATION_KEYWORDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;東京&quot;</span><span class="p">,</span> <span class="s2">&quot;大阪&quot;</span><span class="p">,</span> <span class="s2">&quot;札幌&quot;</span><span class="p">,</span> <span class="s2">&quot;福岡&quot;</span><span class="p">,</span> <span class="s2">&quot;名古屋&quot;</span><span class="p">,</span> <span class="s2">&quot;京都&quot;</span><span class="p">,</span> <span class="s2">&quot;横浜&quot;</span><span class="p">,</span> <span class="s2">&quot;神戸&quot;</span><span class="p">]</span>
+<span class="n">TIME_KEYWORDS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;明後日&quot;</span><span class="p">,</span> <span class="s2">&quot;明日&quot;</span><span class="p">,</span> <span class="s2">&quot;今日&quot;</span><span class="p">,</span> <span class="s2">&quot;来週&quot;</span><span class="p">,</span> <span class="s2">&quot;今週&quot;</span><span class="p">,</span> <span class="s2">&quot;午前&quot;</span><span class="p">,</span> <span class="s2">&quot;午後&quot;</span><span class="p">,</span> <span class="s2">&quot;朝&quot;</span><span class="p">,</span> <span class="s2">&quot;夜&quot;</span><span class="p">]</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">keyword_mentions</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">keywords</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
     <span class="c1"># 文中での出現順に抽出し、重複を除く。出発地・目的地などの役割は未推定。</span>
-    <span class="n">pattern</span> <span class="o">=</span> <span class="s2">"|"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">keywords</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">pattern</span> <span class="o">=</span> <span class="s2">&quot;|&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">keywords</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">()</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)))</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">classify_intent</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-    <span class="n">normalized</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKC"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">normalized</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">&quot;NFKC&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="n">result</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">,</span> <span class="s2">"intent"</span><span class="p">:</span> <span class="s2">"不明"</span><span class="p">,</span> <span class="s2">"rule_score"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="s2">"candidates"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"slots"</span><span class="p">:</span> <span class="p">{}</span>
+        <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">text</span><span class="p">,</span> <span class="s2">&quot;intent&quot;</span><span class="p">:</span> <span class="s2">&quot;不明&quot;</span><span class="p">,</span> <span class="s2">&quot;rule_score&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">&quot;candidates&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;slots&quot;</span><span class="p">:</span> <span class="p">{}</span>
     <span class="p">}</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">normalized</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">result</span>
@@ -2704,33 +2701,33 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
     <span class="n">best_score</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">best_score</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span><span class="n">intent</span> <span class="k">for</span> <span class="n">intent</span><span class="p">,</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">score</span> <span class="o">==</span> <span class="n">best_score</span><span class="p">]</span>
-        <span class="n">result</span><span class="p">[</span><span class="s2">"candidates"</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidates</span>
-        <span class="n">result</span><span class="p">[</span><span class="s2">"rule_score"</span><span class="p">]</span> <span class="o">=</span> <span class="n">best_score</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;candidates&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidates</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;rule_score&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">best_score</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="n">result</span><span class="p">[</span><span class="s2">"intent"</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">&quot;intent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="c1"># 同点では辞書の登録順で断定せず、「不明」と候補一覧を返す。</span>
     <span class="k">elif</span> <span class="nb">any</span><span class="p">(</span><span class="n">keyword</span> <span class="ow">in</span> <span class="n">normalized</span> <span class="k">for</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="n">SEARCH_KEYWORDS</span><span class="p">):</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">intent</span><span class="o">=</span><span class="s2">"検索"</span><span class="p">,</span> <span class="n">rule_score</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">candidates</span><span class="o">=</span><span class="p">[</span><span class="s2">"検索"</span><span class="p">])</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">intent</span><span class="o">=</span><span class="s2">&quot;検索&quot;</span><span class="p">,</span> <span class="n">rule_score</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">candidates</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;検索&quot;</span><span class="p">])</span>
 
     <span class="n">locations</span> <span class="o">=</span> <span class="n">keyword_mentions</span><span class="p">(</span><span class="n">normalized</span><span class="p">,</span> <span class="n">LOCATION_KEYWORDS</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">locations</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">][</span><span class="s2">"location_mentions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">locations</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;slots&quot;</span><span class="p">][</span><span class="s2">&quot;location_mentions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">locations</span>
 
-    <span class="n">time_pattern</span> <span class="o">=</span> <span class="s2">"|"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">,</span> <span class="n">TIME_KEYWORDS</span><span class="p">))</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">"|\d{1,2}時(?:\d{1,2}分)?"</span>
+    <span class="n">time_pattern</span> <span class="o">=</span> <span class="s2">&quot;|&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">,</span> <span class="n">TIME_KEYWORDS</span><span class="p">))</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">&quot;|\d{1,2}時(?:\d{1,2}分)?&quot;</span>
     <span class="n">times</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">()</span> <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">time_pattern</span><span class="p">,</span> <span class="n">normalized</span><span class="p">)))</span>
     <span class="k">if</span> <span class="n">times</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">][</span><span class="s2">"time_mentions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">times</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">&quot;slots&quot;</span><span class="p">][</span><span class="s2">&quot;time_mentions&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">times</span>
     <span class="k">return</span> <span class="n">result</span>
 
 <span class="c1"># テキストだけでも、ASR以降の処理を確認できる。</span>
 <span class="n">test_utterances</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"明日の東京の天気を教えて"</span><span class="p">,</span>
-    <span class="s2">"朝7時にアラームをセットして"</span><span class="p">,</span>
-    <span class="s2">"リビングの電気を消して"</span><span class="p">,</span>
-    <span class="s2">"お気に入りの音楽を再生して"</span><span class="p">,</span>
-    <span class="s2">"今何時ですか"</span><span class="p">,</span>
-    <span class="s2">"量子コンピュータについて調べて"</span><span class="p">,</span>
-    <span class="s2">"電気と音楽を操作したい"</span><span class="p">,</span>  <span class="c1"># 同点の例</span>
+    <span class="s2">&quot;明日の東京の天気を教えて&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;朝7時にアラームをセットして&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;リビングの電気を消して&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;お気に入りの音楽を再生して&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;今何時ですか&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;量子コンピュータについて調べて&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;電気と音楽を操作したい&quot;</span><span class="p">,</span>  <span class="c1"># 同点の例</span>
 <span class="p">]</span>
 <span class="k">for</span> <span class="n">utterance</span> <span class="ow">in</span> <span class="n">test_utterances</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">classify_intent</span><span class="p">(</span><span class="n">utterance</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
@@ -2739,8 +2736,8 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
 <span class="n">RUN_INTERACTIVE</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="k">if</span> <span class="n">RUN_INTERACTIVE</span><span class="p">:</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"入力（quitで終了）: "</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">user_input</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"quit"</span><span class="p">,</span> <span class="s2">"exit"</span><span class="p">,</span> <span class="s2">"終了"</span><span class="p">]:</span>
+        <span class="n">user_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;入力（quitで終了）: &quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">user_input</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;quit&quot;</span><span class="p">,</span> <span class="s2">&quot;exit&quot;</span><span class="p">,</span> <span class="s2">&quot;終了&quot;</span><span class="p">]:</span>
             <span class="k">break</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">classify_intent</span><span class="p">(</span><span class="n">user_input</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 </code></pre></div>
@@ -2752,7 +2749,7 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
 <span class="n">audio_path</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">uploaded</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">audio_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">recognized</span> <span class="o">=</span> <span class="n">recognize_from_file</span><span class="p">(</span><span class="n">audio_path</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">classify_intent</span><span class="p">(</span><span class="n">recognized</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">classify_intent</span><span class="p">(</span><span class="n">recognized</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
 </code></pre></div>
 <blockquote>
 <p><strong>実行のポイント</strong></p>
@@ -2780,51 +2777,51 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
 <span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
-<span class="k">if</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="s2">"ffmpeg"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"ffmpegが必要です。上のセットアップセルを実行してください。"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="s2">&quot;ffmpeg&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;ffmpegが必要です。上のセットアップセルを実行してください。&quot;</span><span class="p">)</span>
 
-<span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"使用デバイス: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">device</span> <span class="o">=</span> <span class="s2">&quot;cuda&quot;</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;cpu&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;使用デバイス: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="c1"># まずtinyで確認する。base・smallなどに変えて精度と速度を比較できる。</span>
-<span class="n">whisper_model</span> <span class="o">=</span> <span class="n">whisper</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">"tiny"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+<span class="n">whisper_model</span> <span class="o">=</span> <span class="n">whisper</span><span class="o">.</span><span class="n">load_model</span><span class="p">(</span><span class="s2">&quot;tiny&quot;</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
 <span class="n">sentiment_analyzer</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span>
-    <span class="s2">"sentiment-analysis"</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="s2">"lxyuan/distilbert-base-multilingual-cased-sentiments-student"</span><span class="p">,</span>
-    <span class="n">device</span><span class="o">=</span><span class="mi">0</span> <span class="k">if</span> <span class="n">device</span> <span class="o">==</span> <span class="s2">"cuda"</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+    <span class="s2">&quot;sentiment-analysis&quot;</span><span class="p">,</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;lxyuan/distilbert-base-multilingual-cased-sentiments-student&quot;</span><span class="p">,</span>
+    <span class="n">device</span><span class="o">=</span><span class="mi">0</span> <span class="k">if</span> <span class="n">device</span> <span class="o">==</span> <span class="s2">&quot;cuda&quot;</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># gTTSはテキストをGoogle Translateの音声合成サービスへ送信する。</span>
 <span class="c1"># 出力はMP3。拡張子を.wavに変えてもWAVへ変換されるわけではない。</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">create_test_audio_from_text</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"test_audio.mp3"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_test_audio_from_text</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;test_audio.mp3&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">gTTS</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="n">gTTS</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">filename</span>
     <span class="k">except</span> <span class="n">gTTSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"テスト音声を生成できません: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;テスト音声を生成できません: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
 
-<span class="n">LABEL_JA</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"positive"</span><span class="p">:</span> <span class="s2">"ポジティブ"</span><span class="p">,</span> <span class="s2">"negative"</span><span class="p">:</span> <span class="s2">"ネガティブ"</span><span class="p">,</span> <span class="s2">"neutral"</span><span class="p">:</span> <span class="s2">"ニュートラル"</span><span class="p">}</span>
+<span class="n">LABEL_JA</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;positive&quot;</span><span class="p">:</span> <span class="s2">&quot;ポジティブ&quot;</span><span class="p">,</span> <span class="s2">&quot;negative&quot;</span><span class="p">:</span> <span class="s2">&quot;ネガティブ&quot;</span><span class="p">,</span> <span class="s2">&quot;neutral&quot;</span><span class="p">:</span> <span class="s2">&quot;ニュートラル&quot;</span><span class="p">}</span>
 <span class="n">MAX_SENTIMENT_TOKENS</span> <span class="o">=</span> <span class="mi">512</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">speech_to_sentiment</span><span class="p">(</span><span class="n">audio_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""音声を文字起こしし、そのテキストのセンチメントを分類する。"""</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;音声を文字起こしし、そのテキストのセンチメントを分類する。&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">audio_file</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="n">audio_file</span><span class="p">)</span>
 
     <span class="n">transcription</span> <span class="o">=</span> <span class="n">whisper_model</span><span class="o">.</span><span class="n">transcribe</span><span class="p">(</span>
         <span class="n">audio_file</span><span class="p">,</span>
-        <span class="n">language</span><span class="o">=</span><span class="s2">"ja"</span><span class="p">,</span>          <span class="c1"># 指定言語。Noneに変えると自動言語検出。</span>
-        <span class="n">fp16</span><span class="o">=</span><span class="p">(</span><span class="n">device</span> <span class="o">==</span> <span class="s2">"cuda"</span><span class="p">),</span>
+        <span class="n">language</span><span class="o">=</span><span class="s2">&quot;ja&quot;</span><span class="p">,</span>          <span class="c1"># 指定言語。Noneに変えると自動言語検出。</span>
+        <span class="n">fp16</span><span class="o">=</span><span class="p">(</span><span class="n">device</span> <span class="o">==</span> <span class="s2">&quot;cuda&quot;</span><span class="p">),</span>
         <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">transcript</span> <span class="o">=</span> <span class="n">transcription</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">transcript</span> <span class="o">=</span> <span class="n">transcription</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="n">result</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"transcript"</span><span class="p">:</span> <span class="n">transcript</span><span class="p">,</span>
-        <span class="s2">"language"</span><span class="p">:</span> <span class="n">transcription</span><span class="p">[</span><span class="s2">"language"</span><span class="p">],</span>  <span class="c1"># この例では指定したja</span>
-        <span class="s2">"sentiment"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s2">"sentiment_score"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s2">"sentiment_ja"</span><span class="p">:</span> <span class="s2">"分析不可"</span><span class="p">,</span>
-        <span class="s2">"truncated"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">&quot;transcript&quot;</span><span class="p">:</span> <span class="n">transcript</span><span class="p">,</span>
+        <span class="s2">&quot;language&quot;</span><span class="p">:</span> <span class="n">transcription</span><span class="p">[</span><span class="s2">&quot;language&quot;</span><span class="p">],</span>  <span class="c1"># この例では指定したja</span>
+        <span class="s2">&quot;sentiment&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">&quot;sentiment_score&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">&quot;sentiment_ja&quot;</span><span class="p">:</span> <span class="s2">&quot;分析不可&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;truncated&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">}</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">transcript</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">result</span>
@@ -2832,15 +2829,15 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
     <span class="c1"># 512「文字」ではなく、特殊トークンを含む512「トークン」までを分類。</span>
     <span class="n">token_ids</span> <span class="o">=</span> <span class="n">sentiment_analyzer</span><span class="o">.</span><span class="n">tokenizer</span><span class="p">(</span>
         <span class="n">transcript</span><span class="p">,</span> <span class="n">add_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">)[</span><span class="s2">"input_ids"</span><span class="p">]</span>
-    <span class="n">result</span><span class="p">[</span><span class="s2">"truncated"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">token_ids</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_SENTIMENT_TOKENS</span>
+    <span class="p">)[</span><span class="s2">&quot;input_ids&quot;</span><span class="p">]</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">&quot;truncated&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">token_ids</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_SENTIMENT_TOKENS</span>
     <span class="n">sentiment</span> <span class="o">=</span> <span class="n">sentiment_analyzer</span><span class="p">(</span>
         <span class="n">transcript</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="n">MAX_SENTIMENT_TOKENS</span>
     <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">label</span> <span class="o">=</span> <span class="n">sentiment</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">sentiment</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
     <span class="n">result</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
         <span class="n">sentiment</span><span class="o">=</span><span class="n">label</span><span class="p">,</span>
-        <span class="n">sentiment_score</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">sentiment</span><span class="p">[</span><span class="s2">"score"</span><span class="p">]),</span>
+        <span class="n">sentiment_score</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">sentiment</span><span class="p">[</span><span class="s2">&quot;score&quot;</span><span class="p">]),</span>
         <span class="n">sentiment_ja</span><span class="o">=</span><span class="n">LABEL_JA</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">label</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">result</span>
@@ -2848,40 +2845,40 @@ State：{departure: 東京, destination: 大阪, date: 来週土曜, count: 2}
 <span class="c1"># TTS → ASR → テキスト分類の接続を確認するデモ。</span>
 <span class="c1"># 声の韻律による感情認識や、実際の利用者音声の精度評価ではない。</span>
 <span class="n">test_texts</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"今日はとても良い天気で、散歩をしていたらとても気持ちよかったです"</span><span class="p">,</span>
-    <span class="s2">"電車が遅れてしまって、会議に間に合わなかったので困りました"</span><span class="p">,</span>
-    <span class="s2">"明日の会議は10時からです。資料を準備してください"</span><span class="p">,</span>
+    <span class="s2">&quot;今日はとても良い天気で、散歩をしていたらとても気持ちよかったです&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;電車が遅れてしまって、会議に間に合わなかったので困りました&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;明日の会議は10時からです。資料を準備してください&quot;</span><span class="p">,</span>
 <span class="p">]</span>
 <span class="n">test_results</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">test_texts</span><span class="p">):</span>
-    <span class="n">audio_path</span> <span class="o">=</span> <span class="n">create_test_audio_from_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"test_audio_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">.mp3"</span><span class="p">)</span>
+    <span class="n">audio_path</span> <span class="o">=</span> <span class="n">create_test_audio_from_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;test_audio_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">.mp3&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">audio_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">continue</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">speech_to_sentiment</span><span class="p">(</span><span class="n">audio_path</span><span class="p">)</span>
-    <span class="n">test_results</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"original_text"</span><span class="p">:</span> <span class="n">text</span><span class="p">,</span> <span class="o">**</span><span class="n">result</span><span class="p">})</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"元テキスト: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"認識テキスト: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'transcript'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"認識に用いた言語: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'language'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"センチメント: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'sentiment_ja'</span><span class="p">]</span><span class="si">}</span><span class="s2"> / モデルスコア: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'sentiment_score'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"truncated"</span><span class="p">]:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"長いため先頭の最大512トークンのみを分類しました"</span><span class="p">)</span>
+    <span class="n">test_results</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;original_text&quot;</span><span class="p">:</span> <span class="n">text</span><span class="p">,</span> <span class="o">**</span><span class="n">result</span><span class="p">})</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;元テキスト: </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;認識テキスト: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;transcript&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;認識に用いた言語: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;language&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;センチメント: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;sentiment_ja&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> / モデルスコア: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;sentiment_score&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;truncated&quot;</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;長いため先頭の最大512トークンのみを分類しました&quot;</span><span class="p">)</span>
 
 <span class="c1"># 特殊な日本語フォントの事前インストールを要求しないよう、図は英語で表示。</span>
-<span class="n">plottable</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">test_results</span><span class="p">)</span> <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"sentiment_score"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+<span class="n">plottable</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">test_results</span><span class="p">)</span> <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;sentiment_score&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
 <span class="k">if</span> <span class="n">plottable</span><span class="p">:</span>
-    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"Utterance </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">plottable</span><span class="p">]</span>
-    <span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="n">result</span><span class="p">[</span><span class="s2">"sentiment_score"</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">plottable</span><span class="p">]</span>
-    <span class="n">sentiments</span> <span class="o">=</span> <span class="p">[</span><span class="n">result</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">plottable</span><span class="p">]</span>
-    <span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"positive"</span><span class="p">:</span> <span class="s2">"steelblue"</span><span class="p">,</span> <span class="s2">"negative"</span><span class="p">:</span> <span class="s2">"tomato"</span><span class="p">,</span> <span class="s2">"neutral"</span><span class="p">:</span> <span class="s2">"gray"</span><span class="p">}</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Utterance </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">plottable</span><span class="p">]</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;sentiment_score&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">plottable</span><span class="p">]</span>
+    <span class="n">sentiments</span> <span class="o">=</span> <span class="p">[</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;sentiment&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">plottable</span><span class="p">]</span>
+    <span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;positive&quot;</span><span class="p">:</span> <span class="s2">&quot;steelblue&quot;</span><span class="p">,</span> <span class="s2">&quot;negative&quot;</span><span class="p">:</span> <span class="s2">&quot;tomato&quot;</span><span class="p">,</span> <span class="s2">&quot;neutral&quot;</span><span class="p">:</span> <span class="s2">&quot;gray&quot;</span><span class="p">}</span>
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-    <span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="n">palette</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">sentiments</span><span class="p">])</span>
+    <span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="n">palette</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;gray&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">sentiments</span><span class="p">])</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.12</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Predicted-class score"</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Text sentiment after ASR"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Predicted-class score&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Text sentiment after ASR&quot;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">bar</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">sentiments</span><span class="p">):</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">bar</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">bar</span><span class="o">.</span><span class="n">get_width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">bar</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span> <span class="o">+</span> <span class="mf">0.02</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">bar</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">bar</span><span class="o">.</span><span class="n">get_width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">bar</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span> <span class="o">+</span> <span class="mf">0.02</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"sentiment_results.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;sentiment_results.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </code></pre></div>
 <blockquote>
